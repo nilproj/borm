@@ -36,4 +36,7 @@ func main() {
 
 	err = borm.ModelOf(usrJohn).Delete(ctx)
 	fmt.Println(err)
+
+	usrJane, err := model.MUserFemaleUS.Create(ctx, borm.Attribute{"name": "jane", "age": 20})
+	fmt.Printf("%#v, %v\n", usrJane, err)
 }
