@@ -61,3 +61,8 @@ func (m *Model[T]) Update(ctx context.Context, attrs ...Attribute) error {
 		Exec(ctx)
 	return err
 }
+
+func (m *Model[T]) Delete(ctx context.Context) error {
+	_, err := DBFromContext(ctx).NewDelete().Model(m.mod).WherePK().Exec(ctx)
+	return err
+}

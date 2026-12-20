@@ -33,4 +33,7 @@ func main() {
 
 	err = borm.ModelOf(usrJohn).Update(ctx, borm.Attribute{"name": "John Doe"})
 	fmt.Printf("%#v, %v\n", usrJohn, err)
+
+	err = borm.ModelOf(usrJohn).Delete(ctx)
+	fmt.Println(err)
 }
