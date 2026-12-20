@@ -28,6 +28,9 @@ func main() {
 		panic(err)
 	}
 
-	usrJohn, err := model.MUser.Create(ctx, borm.Attribute{"name": "John"})
+	usrJohn, err := model.MUser.Create(ctx, borm.Attribute{"name": "John", "age": 30})
+	fmt.Printf("%#v, %v\n", usrJohn, err)
+
+	err = borm.ModelOf(usrJohn).Update(ctx, borm.Attribute{"name": "John Doe"})
 	fmt.Printf("%#v, %v\n", usrJohn, err)
 }
